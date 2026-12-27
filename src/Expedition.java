@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Random;
 
 public class Expedition {
@@ -203,6 +204,41 @@ public class Expedition {
     }
 
     public String execute(String command) {
+        if (command == null) {
+            return "INVALID_COMMAND";
+        }
+
+        String trimmed = command.trim();
+        if (trimmed.isEmpty()) {
+            return "INVALID_COMMAND";
+        }
+
+        String[] parts = trimmed.split("\\s+");
+        if (parts.length != 1) {
+            return "INVALID_COMMAND";
+        }
+
+        String cmd = parts[0].toUpperCase(Locale.ROOT);
+        if ("U".equals(cmd) || "D".equals(cmd) || "L".equals(cmd) || "R".equals(cmd)) {
+            return move(cmd);
+        }
+        if ("STATUS".equals(cmd)) {
+            return getStatus();
+        }
+        if ("MAP".equals(cmd)) {
+            return renderMap();
+        }
+        if ("HELP".equals(cmd)) {
+            return "U DLR status map help quit";
+        }
+        if ("QUIT".equals(cmd)) {
+            if ("ACTIVE".equals(status)) {
+                status = "ABANDONED";
+                return "QUIT";
+            }
+            return "NOT_ACTIVE";
+        }
+
         return "INVALID_COMMAND";
     }
 
